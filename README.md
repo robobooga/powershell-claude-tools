@@ -2,7 +2,7 @@
 
 A PowerShell script to format the Claude CLI status line with progress bars for session (5h) and weekly (7d) usage limits.
 
-![Example Status Line](https://via.placeholder.com/600x40/222/eee?text=5h+[████░░░░░░]+42%+(3h15m)++|++7d+[██░░░░░░░░]+21%+(4d12h))
+![Example Status Line](usage-status.png)
 
 ## Features
 
