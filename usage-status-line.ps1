@@ -61,4 +61,25 @@ if (-not $out) {
     }
 }
 
+# Prepend model name if available
+$model = $data.model
+if ($model) {
+    # Extract model type and version (e.g., "claude-sonnet-4-5" -> "sonnet 4.5")
+    $modelShort = ""
+    if ($model -match "(opus|sonnet|haiku)") {
+        $type = $matches[1]
+        # Extract version like "4-5" or "4-6" and format as "4.5"
+        if ($model -match "(\d)-(\d+)") {
+            $version = "$($matches[1]).$($matches[2])"
+            $modelShort = "$type $version"
+        } else {
+            $modelShort = $type
+        }
+    } else {
+        $modelShort = $model -replace "^claude-", "" -replace "-latest$", ""
+    }
+
+    if ($out) { $out = "$modelShort  |  $out" } else { $out = $modelShort }
+}
+
 if ($out) { Write-Output $out }
